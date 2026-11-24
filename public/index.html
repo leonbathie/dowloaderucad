@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UCAD Downloader - Téléchargeur de Documents en ligne</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">📄</span>
+        <span class="logo-text">UCAD<span class="highlight">Downloader</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how-it-works">Comment ça marche</a>
+        <a href="#features">Avantages</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="hero-container">
+        <span class="hero-badge">⚡ Téléchargeur & Convertisseur Rapide</span>
+        <h1>Téléchargez vos documents d'étude en un clic</h1>
+        <p class="hero-subtitle">
+          Collez le lien de votre document, support de cours ou article pour obtenir un fichier PDF ou TXT propre et prêt à la consultation.
+        </p>
+
+        <!-- Downloader Box -->
+        <div class="downloader-card">
+          <form id="download-form" class="downloader-form">
+            <div class="input-wrapper">
+              <span class="input-icon">🔗</span>
+              <input 
+                type="url" 
+                id="doc-url" 
+                placeholder="Collez l'URL de votre document ici (ex: https://...)" 
+                required 
+                autocomplete="off"
+              />
+              <button type="button" id="paste-btn" class="btn-paste" title="Coller depuis le presse-papier">
+                📋 Coller
+              </button>
+            </div>
+            <button type="submit" id="submit-btn" class="btn-submit">
+              <span>Obtenir le document</span>
+              <span class="arrow-icon">→</span>
+            </button>
+          </form>
+
+          <!-- Quick Samples -->
+          <div class="quick-tags">
+            <span class="tag-label">Exemples rapides :</span>
+            <button type="button" class="sample-tag" data-url="http://bibnum.ucad.sn/viewer.php?c=mmoires&d=MemL-7302">Mémoire UCAD (MemL-7302)</button>
+            <button type="button" class="sample-tag" data-url="https://www.ucad.sn/cours/informatique-algebre.pdf">Cours Informatique</button>
+          </div>
+
+          <!-- Progress / Status Section -->
+          <div id="status-card" class="status-card hidden">
+            <div class="status-header">
+              <div class="spinner" id="spinner"></div>
+              <span id="status-message">Analyse du lien en cours...</span>
+              <span id="status-percent" class="percent-label">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="progress-bar" class="progress-bar-fill"></div>
+            </div>
+            <div id="step-indicators" class="steps-list">
+              <div class="step-item active" id="step-1">✓ Vérification de l'URL</div>
+              <div class="step-item" id="step-2">⏳ Récupération du contenu</div>
+              <div class="step-item" id="step-3">⏳ Génération du fichier</div>
+            </div>
+          </div>
+
+          <!-- Result Card -->
+          <div id="result-card" class="result-card hidden">
+            <div class="result-details">
+              <div class="doc-badge">PDF</div>
+              <div class="doc-meta">
+                <h3 id="result-title">Titre du document</h3>
+                <p id="result-info">Taille : 2.4 Mo • Pages : 12 • Source : ucad.sn</p>
+              </div>
+            </div>
+            <div class="download-actions">
+              <a href="#" id="download-pdf-btn" class="btn-download primary" download>
+                📥 Télécharger en PDF
+              </a>
+              <a href="#" id="direct-link-btn" class="btn-download secondary hidden" target="_blank" rel="noopener noreferrer">
+                🌐 Lien direct source
+              </a>
+              <a href="#" id="download-txt-btn" class="btn-download secondary" download>
+                📄 Télécharger en TXT
+              </a>
+              <button type="button" id="reset-btn" class="btn-reset">
+                🔄 Nouveau document
+              </button>
+            </div>
+          </div>
+
+          <!-- Error Alert -->
+          <div id="error-card" class="error-card hidden">
+            <span class="error-icon">⚠️</span>
+            <span id="error-message">Une erreur s'est produite. Vérifiez votre URL.</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section">
+      <div class="section-container">
+        <h2 class="section-title">Comment ça marche ?</h2>
+        <p class="section-subtitle">Téléchargez vos fichiers en seulement 3 étapes simples</p>
+        
+        <div class="cards-grid">
+          <div class="feature-card">
+            <div class="step-number">1</div>
+            <h3>Copiez le lien</h3>
+            <p>Rendez-vous sur la page web ou la plateforme contenant le document que vous souhaitez consulter et copiez l'URL.</p>
+          </div>
+          <div class="feature-card">
+            <div class="step-number">2</div>
+            <h3>Collez l'URL</h3>
+            <p>Insérez le lien dans notre barre de téléchargement et lancez l'analyse en cliquant sur "Obtenir le document".</p>
+          </div>
+          <div class="feature-card">
+            <div class="step-number">3</div>
+            <h3>Téléchargement immédiat</h3>
+            <p>Notre moteur prépare votre document et génère un fichier PDF propre directement prêt à être enregistré.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section bg-light">
+      <div class="section-container">
+        <h2 class="section-title">Pourquoi utiliser UCAD Downloader ?</h2>
+        <div class="features-grid">
+          <div class="benefit-box">
+            <span class="benefit-icon">🚀</span>
+            <h4>Ultra Rapide</h4>
+            <p>Génération et conversion instantanée grâce à notre traitement en mémoire côté serveur.</p>
+          </div>
+          <div class="benefit-box">
+            <span class="benefit-icon">🔒</span>
+            <h4>100% Gratuit & Sans inscription</h4>
+            <p>Aucun compte ni mot de passe requis. Vos données et recherches ne sont pas conservées.</p>
+          </div>
+          <div class="benefit-box">
+            <span class="benefit-icon">📱</span>
+            <h4>Compatible Tout Support</h4>
+            <p>Fonctionne parfaitement sur ordinateur, tablette et smartphone (Android, iOS).</p>
+          </div>
+          <div class="benefit-box">
+            <span class="benefit-icon">🎓</span>
+            <h4>Orienté Étudiants & Chercheurs</h4>
+            <p>Idéal pour sauvegarder vos cours magistraux, TD, TP et supports de recherche pour une lecture hors-ligne.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="section-container max-w-700">
+        <h2 class="section-title">Foire aux questions (FAQ)</h2>
+        <div class="faq-accordion">
+          <details class="faq-item" open>
+            <summary>Le service est-il gratuit ?</summary>
+            <p>Oui, UCAD Downloader est totalement gratuit et accessible à tous les étudiants et enseignants sans restriction.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quels types de documents sont supportés ?</summary>
+            <p>Vous pouvez traiter des liens de documents PDF, des pages web contenant des cours et des articles au format texte ou présentation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Puis-je télécharger les documents pour une lecture hors-ligne ?</summary>
+            <p>Tout à fait. Une fois le document généré en PDF ou TXT, vous pouvez le stocker localement sur votre appareil pour le consulter sans connexion internet.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>© 2026 UCAD Downloader - Outil académique d'aide aux études et téléchargement de documents.</p>
+      <p class="disclaimer">Usage personnel et éducatif uniquement. Respectez les droits des auteurs et des éditeurs.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
